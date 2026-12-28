@@ -1,440 +1,218 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!doctype html>
+<html lang="fr-CA">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>farouk.dev — portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg-editor:#1b1d23;
-    --bg-sidebar:#15161b;
-    --bg-titlebar:#101116;
-    --bg-tab-active:#1b1d23;
-    --bg-tab-inactive:#15161b;
-    --bg-hover:#22242c;
-    --border:#2a2d36;
-    --text:#c9cdd6;
-    --text-dim:#6b7180;
-    --text-bright:#f1f2f6;
-    --accent-keyword:#c792ea;
-    --accent-string:#f0a868;
-    --accent-func:#7fd9c4;
-    --accent-num:#82aaff;
-    --accent-tag:#f07178;
-    --lang-csharp:#3fa66a;
-    --lang-html:#e0713c;
-    --lang-js:#e0c341;
-    --lang-css:#5b8cd4;
-    --mono: 'JetBrains Mono', monospace;
-    --sans: 'Inter', sans-serif;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:var(--bg-editor);
-    color:var(--text);
-    font-family:var(--mono);
-    min-height:100vh;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit;text-decoration:none;}
-
-  /* ---------- Title bar ---------- */
-  .titlebar{
-    height:34px;
-    background:var(--bg-titlebar);
-    display:flex;
-    align-items:center;
-    padding:0 12px;
-    gap:8px;
-    border-bottom:1px solid var(--border);
-    position:sticky;
-    top:0;
-    z-index:50;
-  }
-  .dots{display:flex;gap:6px;}
-  .dot{width:11px;height:11px;border-radius:50%;}
-  .dot.red{background:#ec6a5e;}
-  .dot.yellow{background:#f4bf4f;}
-  .dot.green{background:#61c454;}
-  .titlebar-label{
-    flex:1;
-    text-align:center;
-    font-size:12px;
-    color:var(--text-dim);
-    letter-spacing:.02em;
-  }
-
-  /* ---------- Layout ---------- */
-  .workbench{
-    display:flex;
-    min-height:calc(100vh - 34px - 22px);
-  }
-
-  /* ---------- Sidebar ---------- */
-  .sidebar{
-    width:260px;
-    flex-shrink:0;
-    background:var(--bg-sidebar);
-    border-right:1px solid var(--border);
-    padding:18px 0;
-  }
-  .sidebar-title{
-    font-size:11px;
-    letter-spacing:.12em;
-    color:var(--text-dim);
-    padding:0 20px 12px;
-    text-transform:uppercase;
-  }
-  .profile-block{
-    padding:0 20px 20px;
-    border-bottom:1px solid var(--border);
-    margin-bottom:14px;
-  }
-  .avatar{
-    width:56px;height:56px;border-radius:10px;
-    background:linear-gradient(135deg,var(--accent-func),var(--accent-num));
-    display:flex;align-items:center;justify-content:center;
-    font-family:var(--sans);font-weight:700;font-size:20px;color:#0d0e12;
-    margin-bottom:12px;
-  }
-  .profile-name{font-family:var(--sans);color:var(--text-bright);font-weight:600;font-size:15px;}
-  .profile-role{font-size:11.5px;color:var(--text-dim);margin-top:4px;line-height:1.5;font-family:var(--sans);}
-  .sidebar-link{
-    display:flex;align-items:center;gap:8px;
-    padding:5px 20px;
-    font-size:12.5px;
-    color:var(--text-dim);
-  }
-  .sidebar-link svg{width:13px;height:13px;flex-shrink:0;}
-  .sidebar-link.active, .sidebar-link:hover{color:var(--accent-func);}
-
-  .file-list{margin-top:6px;}
-  .file-row{
-    display:flex;align-items:center;gap:9px;
-    padding:6px 20px 6px 24px;
-    font-size:13px;
-    cursor:pointer;
-    color:var(--text);
-    border-left:2px solid transparent;
-  }
-  .file-row:hover{background:var(--bg-hover);}
-  .file-row.active{background:var(--bg-hover);border-left-color:var(--accent-func);color:var(--text-bright);}
-  .lang-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
-  .lang-dot.cs{background:var(--lang-csharp);}
-  .lang-dot.html{background:var(--lang-html);}
-  .lang-dot.js{background:var(--lang-js);}
-
-  /* ---------- Editor area ---------- */
-  .editor{flex:1;display:flex;flex-direction:column;min-width:0;}
-  .tabbar{
-    display:flex;
-    background:var(--bg-tab-inactive);
-    border-bottom:1px solid var(--border);
-    overflow-x:auto;
-  }
-  .tab{
-    padding:10px 18px;
-    font-size:12.5px;
-    color:var(--text-dim);
-    border-right:1px solid var(--border);
-    white-space:nowrap;
-    display:flex;align-items:center;gap:7px;
-  }
-  .tab.active{background:var(--bg-tab-active);color:var(--text-bright);}
-
-  .editor-body{
-    padding:40px 56px 80px;
-    max-width:900px;
-  }
-
-  /* line-number style intro */
-  .code-line{
-    display:flex;
-    font-size:14.5px;
-    line-height:1.9;
-  }
-  .ln{
-    width:32px;flex-shrink:0;color:var(--text-dim);opacity:.5;text-align:right;padding-right:16px;user-select:none;
-  }
-  .kw{color:var(--accent-keyword);}
-  .str{color:var(--accent-string);}
-  .fn{color:var(--accent-func);}
-  .num{color:var(--accent-num);}
-  .cm{color:var(--text-dim);font-style:italic;}
-  .tg{color:var(--accent-tag);}
-
-  h1.hero-name{
-    font-family:var(--sans);
-    font-size:44px;
-    font-weight:700;
-    color:var(--text-bright);
-    margin:0 0 6px;
-    letter-spacing:-.01em;
-  }
-  .hero-sub{
-    font-family:var(--sans);
-    font-size:16px;
-    color:var(--text-dim);
-    margin-bottom:34px;
-  }
-  .hero-sub .fn{font-weight:500;}
-
-  /* ---------- Section headers ---------- */
-  .section-marker{
-    display:flex;align-items:center;gap:10px;
-    margin:56px 0 22px;
-  }
-  .section-marker .glyph{color:var(--accent-func);font-size:15px;}
-  .section-marker h2{
-    font-family:var(--sans);
-    font-size:13px;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:var(--text-dim);
-    font-weight:600;
-    margin:0;
-  }
-
-  /* ---------- Project cards ---------- */
-  .projects{display:flex;flex-direction:column;gap:2px;}
-  .project-card{
-    border:1px solid var(--border);
-    border-radius:6px;
-    margin-bottom:14px;
-    overflow:hidden;
-    transition:border-color .15s ease, transform .15s ease;
-  }
-  .project-card:hover{border-color:var(--accent-func);transform:translateX(2px);}
-  .project-head{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:14px 18px;
-    background:var(--bg-sidebar);
-    border-bottom:1px solid var(--border);
-  }
-  .project-name{
-    font-family:var(--sans);font-weight:600;font-size:15px;color:var(--text-bright);
-    display:flex;align-items:center;gap:9px;
-  }
-  .project-repo-link{
-    font-size:11.5px;color:var(--text-dim);font-family:var(--mono);
-    display:flex;align-items:center;gap:5px;
-  }
-  .project-repo-link:hover{color:var(--accent-func);}
-  .project-body{padding:16px 18px 18px;font-family:var(--sans);}
-  .project-desc{font-size:13.5px;color:var(--text);line-height:1.6;margin-bottom:12px;}
-  .stack-row{display:flex;flex-wrap:wrap;gap:6px;}
-  .stack-pill{
-    font-family:var(--mono);
-    font-size:11px;
-    padding:3px 9px;
-    border-radius:4px;
-    background:var(--bg-hover);
-    color:var(--text-dim);
-    border:1px solid var(--border);
-  }
-
-  /* ---------- Status bar ---------- */
-  .statusbar{
-    height:22px;
-    background:var(--accent-func);
-    color:#0d0e12;
-    font-size:11.5px;
-    display:flex;
-    align-items:center;
-    padding:0 12px;
-    gap:16px;
-    font-family:var(--sans);
-    font-weight:500;
-  }
-  .statusbar span{display:flex;align-items:center;gap:5px;}
-  .statusbar .right{margin-left:auto;display:flex;gap:16px;}
-
-  footer.foot{
-    font-family:var(--sans);
-    font-size:12px;
-    color:var(--text-dim);
-    padding:30px 56px 50px;
-    border-top:1px solid var(--border);
-  }
-
-  @media (max-width:760px){
-    .sidebar{display:none;}
-    .editor-body{padding:26px 20px 60px;}
-    h1.hero-name{font-size:32px;}
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    *{transition:none !important;}
-  }
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Farouk Heni, étudiant en informatique et développeur web à Québec. Découvrez mes services et mes projets en développement web, logiciel et bases de données.">
+    <meta name="theme-color" content="#102c2a">
+    <title>Farouk Heni — Développeur web et logiciel</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-
-<div class="titlebar">
-  <div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
-  <div class="titlebar-label">farouk-heni — portfolio — visual studio code</div>
-</div>
-
-<div class="workbench">
-
-  <aside class="sidebar">
-    <div class="profile-block">
-      <div class="avatar">FH</div>
-      <div class="profile-name">Farouk Heni</div>
-      <div class="profile-role">Techniques de l'informatique<br>Cégep Garneau · Tuteur en programmation</div>
-    </div>
-
-    <div class="sidebar-title">Explorer</div>
-    <a class="sidebar-link active" href="#top">
-      <svg viewBox="0 0 16 16" fill="none"><path d="M2 2h9l3 3v9H2V2z" stroke="currentColor" stroke-width="1.3"/></svg>
-      README.md
-    </a>
-
-    <div class="sidebar-title" style="margin-top:18px;">Projects (github.com/ff-heni22)</div>
-    <div class="file-list">
-      <a class="file-row" href="https://github.com/ff-heni22/le-clap" target="_blank" rel="noopener">
-        <span class="lang-dot cs"></span> le-clap.sln
-      </a>
-      <a class="file-row" href="https://github.com/ff-heni22/pos-restaurant" target="_blank" rel="noopener">
-        <span class="lang-dot cs"></span> pos-restaurant.api
-      </a>
-      <a class="file-row" href="https://github.com/ff-heni22/jeu-web-cartes" target="_blank" rel="noopener">
-        <span class="lang-dot js"></span> jeu-web-cartes.js
-      </a>
-      <a class="file-row" href="https://github.com/ff-heni22/tp4-wpf" target="_blank" rel="noopener">
-        <span class="lang-dot cs"></span> tp4-wpf.sln
-      </a>
-      <a class="file-row" href="https://github.com/ff-heni22/jeux-web" target="_blank" rel="noopener">
-        <span class="lang-dot html"></span> jeux-web.html
-      </a>
-    </div>
-
-    <div class="sidebar-title" style="margin-top:18px;">Links</div>
-    <a class="sidebar-link" href="https://github.com/ff-heni22" target="_blank" rel="noopener">
-      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.35c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.16-.89-1.16-.72-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-      GitHub
-    </a>
-  </aside>
-
-  <main class="editor" id="top">
-    <div class="tabbar">
-      <div class="tab active">
-        <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M2 2h9l3 3v9H2V2z" stroke="var(--accent-func)" stroke-width="1.3"/></svg>
-        README.md
-      </div>
-    </div>
-
-    <div class="editor-body">
-
-      <div class="code-line"><span class="ln">1</span><span class="cm">// README.md</span></div>
-      <div class="code-line"><span class="ln">2</span><span class="cm">// Portfolio — synchronisé avec github.com/ff-heni22</span></div>
-      <div class="code-line"><span class="ln">3</span>&nbsp;</div>
-
-      <h1 class="hero-name">Farouk Heni</h1>
-      <p class="hero-sub"><span class="fn">function</span> <span class="fn" style="color:var(--accent-func)">construire</span>() { étudiant en Techniques de l'informatique @ Cégep Garneau, tuteur en programmation. }</p>
-
-      <div class="code-line"><span class="ln">7</span><span class="kw">const</span> stack = [<span class="str">"C#"</span>, <span class="str">".NET"</span>, <span class="str">"WPF"</span>, <span class="str">"MySQL"</span>, <span class="str">"JavaScript"</span>, <span class="str">"HTML/CSS"</span>];</div>
-
-      <div class="section-marker">
-        <span class="glyph">▸</span>
-        <h2>Projets</h2>
-      </div>
-
-      <div class="projects">
-
-        <div class="project-card">
-          <div class="project-head">
-            <div class="project-name"><span class="lang-dot cs"></span>le-clap</div>
-            <a class="project-repo-link" href="https://github.com/ff-heni22/le-clap" target="_blank" rel="noopener">github.com/ff-heni22/le-clap ↗</a>
-          </div>
-          <div class="project-body">
-            <p class="project-desc">Application WPF de gestion de cinéma : clients, réservations et projections, couverte par des tests unitaires MSTest.</p>
-            <div class="stack-row">
-              <span class="stack-pill">C#</span><span class="stack-pill">WPF</span><span class="stack-pill">MVVM</span><span class="stack-pill">MSTest</span>
-            </div>
-          </div>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#accueil" aria-label="Farouk Heni, accueil">
+                <span class="brand-mark" aria-hidden="true">FH</span>
+                <span>Farouk Heni<span class="brand-sub">Développeur</span></span>
+            </a>
+            <nav class="site-nav" aria-label="Navigation principale">
+                <a href="#services">Services</a>
+                <a href="#projets">Projets</a>
+                <a href="#profil">Profil</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a class="header-link" href="https://github.com/ff-heni22" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
+    </header>
 
-        <div class="project-card">
-          <div class="project-head">
-            <div class="project-name"><span class="lang-dot cs"></span>pos-restaurant</div>
-            <a class="project-repo-link" href="https://github.com/ff-heni22/pos-restaurant" target="_blank" rel="noopener">github.com/ff-heni22/pos-restaurant ↗</a>
-          </div>
-          <div class="project-body">
-            <p class="project-desc">Système de point de vente pour restaurant : API backend en C#/.NET, interface frontend en HTML/JS, et base de données MySQL.</p>
-            <div class="stack-row">
-              <span class="stack-pill">C#</span><span class="stack-pill">.NET</span><span class="stack-pill">MySQL</span><span class="stack-pill">JavaScript</span>
+    <main id="contenu">
+        <section class="hero" id="accueil" aria-labelledby="titre-accueil">
+            <div class="container hero-grid">
+                <div>
+                    <p class="eyebrow">Développement web · Québec</p>
+                    <h1 id="titre-accueil">Des sites web.<br>Des applications.<br><span>Des solutions utiles.</span></h1>
+                    <div class="hero-actions">
+                        <a class="button primary" href="#projets">Découvrir mes projets <span aria-hidden="true">↓</span></a>
+                        <a class="button secondary" href="#services">Voir mes services</a>
+                    </div>
+                </div>
+                <div class="hero-intro">
+                    <p>Salut, moi c’est Farouk. Étudiant en techniques de l’informatique au Cégep Garneau, je développe des interfaces web et des applications de gestion avec une attention particulière à la clarté du code et à l’expérience utilisateur.</p>
+                    <p class="hero-note">Disponible pour des mandats freelance adaptés à mes compétences actuelles.</p>
+                </div>
             </div>
-          </div>
-        </div>
+        </section>
 
-        <div class="project-card">
-          <div class="project-head">
-            <div class="project-name"><span class="lang-dot js"></span>jeu-web-cartes</div>
-            <a class="project-repo-link" href="https://github.com/ff-heni22/jeu-web-cartes" target="_blank" rel="noopener">github.com/ff-heni22/jeu-web-cartes ↗</a>
-          </div>
-          <div class="project-body">
-            <p class="project-desc">Jeu/site web interactif avec cartes, sons et images animées.</p>
-            <div class="stack-row">
-              <span class="stack-pill">JavaScript</span><span class="stack-pill">HTML</span><span class="stack-pill">CSS</span>
+        <section class="section" id="services" aria-labelledby="titre-services">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <h2 id="titre-services">Ce que je peux réaliser</h2>
+                        <p>Des services concrets pour les petites entreprises, les indépendants et leurs projets web.</p>
+                    </div>
+                </div>
+                <div class="services-grid">
+                    <article class="service-card">
+                        <span class="service-icon icon-browser" aria-hidden="true"></span>
+                        <h3>Sites vitrines</h3>
+                        <p>Des pages web adaptées à votre activité et aux écrans de vos visiteurs.</p>
+                        <ul>
+                            <li>Sites et pages responsive</li>
+                            <li>Intégration HTML, CSS et Sass</li>
+                            <li>Navigation et accessibilité de base</li>
+                        </ul>
+                    </article>
+                    <article class="service-card">
+                        <span class="service-icon icon-interaction" aria-hidden="true"></span>
+                        <h3>Interfaces interactives</h3>
+                        <p>Des fonctionnalités côté client pour rendre un site plus pratique à utiliser.</p>
+                        <ul>
+                            <li>Formulaires et validations</li>
+                            <li>Interactions JavaScript</li>
+                            <li>Corrections et maintenance front-end</li>
+                        </ul>
+                    </article>
+                    <article class="service-card">
+                        <span class="service-icon icon-data" aria-hidden="true"></span>
+                        <h3>Applications et API</h3>
+                        <p>Des prototypes et outils de gestion avec une logique métier et des données structurées.</p>
+                        <ul>
+                            <li>Back-end C# ou Python</li>
+                            <li>API REST et bases de données SQL</li>
+                            <li>Documentation et tests de base</li>
+                        </ul>
+                    </article>
+                </div>
             </div>
-          </div>
-        </div>
+        </section>
 
-        <div class="project-card">
-          <div class="project-head">
-            <div class="project-name"><span class="lang-dot cs"></span>tp4-wpf</div>
-            <a class="project-repo-link" href="https://github.com/ff-heni22/tp4-wpf" target="_blank" rel="noopener">github.com/ff-heni22/tp4-wpf ↗</a>
-          </div>
-          <div class="project-body">
-            <p class="project-desc">Application de bureau WPF réalisée en C#.</p>
-            <div class="stack-row">
-              <span class="stack-pill">C#</span><span class="stack-pill">WPF</span>
+        <section class="section projects-section" id="projets" aria-labelledby="titre-projets">
+            <div class="container">
+                <div class="section-heading project-heading">
+                    <div>
+                        <h2 id="titre-projets">Projets sélectionnés</h2>
+                        <p>Des réalisations personnelles et en équipe, du web aux logiciels de gestion.</p>
+                    </div>
+                    <div class="project-filters" role="group" aria-label="Filtrer les projets" hidden>
+                        <button type="button" data-filter="all" aria-pressed="true">Tous</button>
+                        <button type="button" data-filter="web" aria-pressed="false">Web</button>
+                        <button type="button" data-filter="logiciel" aria-pressed="false">Logiciels</button>
+                        <button type="button" data-filter="infra" aria-pressed="false">Réseau</button>
+                    </div>
+                </div>
+                <p id="filter-status" class="sr-only" role="status" aria-live="polite"></p>
+                <div class="projects-grid" id="liste-projets">
+                    <article class="project-card featured" data-category="web">
+                        <div class="feature-diagram" aria-label="Architecture du projet POS Restaurant : interface web, API ASP.NET Core et base MariaDB">
+                            <p class="diagram-title">Architecture de la caisse</p>
+                            <div class="diagram-nodes">
+                                <div class="diagram-node">
+                                    <span class="node-type">Interface</span><strong>Menu &amp; panier</strong>
+                                </div>
+                                <span class="connector" aria-hidden="true">↓</span>
+                                <div class="diagram-node">
+                                    <span class="node-type">API REST</span><strong>Commandes</strong>
+                                </div>
+                                <span class="connector" aria-hidden="true">↓</span>
+                                <div class="diagram-node">
+                                    <span class="node-type">Base de données</span><strong>MariaDB</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <p class="project-kind">Web · Gestion</p>
+                            <h3>POS Restaurant</h3>
+                            <p>Prototype de caisse permettant de gérer les produits, le panier et les commandes. Les calculs du panier sont couverts par des tests JavaScript.</p>
+                            <ul class="tags" aria-label="Technologies">
+                                <li>C#</li><li>ASP.NET Core</li><li>MariaDB</li><li>JavaScript</li>
+                            </ul>
+                            <a class="project-link" href="https://github.com/ff-heni22/pos-restaurant" target="_blank" rel="noopener noreferrer">Consulter le code <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+                    <article class="project-card" data-category="logiciel">
+                        <div class="project-body">
+                            <p class="project-kind">Logiciel · Soccer</p>
+                            <h3>Classiko</h3>
+                            <p>Plateforme de bureau pour gérer équipes, joueurs, calendriers, matchs, classements et statistiques de compétitions de soccer.</p>
+                            <ul class="tags" aria-label="Technologies"><li>C#</li><li>WPF</li><li>SQLite</li></ul>
+                            <p class="project-status">Projet d’équipe · dépôt privé</p>
+                        </div>
+                    </article>
+                    <article class="project-card" data-category="logiciel">
+                        <div class="project-body">
+                            <p class="project-kind">Logiciel · Simulation</p>
+                            <h3>La Banquette</h3>
+                            <p>Simulateur de restaurant : files d’attente, placement à table, commandes et service. Le projet illustre les structures de données et la programmation orientée objet.</p>
+                            <ul class="tags" aria-label="Technologies"><li>C#</li><li>WPF</li><li>JSON</li></ul>
+                            <p class="project-status">Projet d’équipe · dépôt privé</p>
+                        </div>
+                    </article>
+                    <article class="project-card" data-category="logiciel">
+                        <div class="project-body">
+                            <p class="project-kind">Logiciel · Réservations</p>
+                            <h3>Le Clap</h3>
+                            <p>Gestion de cinéma : clients, projections, réservations, bilans de salles et validation des règles métier avec MSTest.</p>
+                            <ul class="tags" aria-label="Technologies"><li>C#</li><li>WPF</li><li>MSTest</li></ul>
+                            <p class="project-status">Projet d’équipe · démonstration en préparation</p>
+                        </div>
+                    </article>
+                    <article class="project-card" data-category="web">
+                        <div class="project-body">
+                            <p class="project-kind">Web · Interactivité</p>
+                            <h3>Jeu web de cartes</h3>
+                            <p>Quiz football et jeu de mémoire. Ma contribution comprend le quiz, le calcul du score, la validation et la structure HTML.</p>
+                            <ul class="tags" aria-label="Technologies"><li>HTML</li><li>Sass</li><li>JavaScript</li></ul>
+                            <p class="project-status">Projet d’équipe · démonstration en préparation</p>
+                        </div>
+                    </article>
+                    <article class="project-card" data-category="infra">
+                        <div class="project-body">
+                            <p class="project-kind">Infrastructure · Réseau</p>
+                            <h3>Oracle Cloud Network Lab</h3>
+                            <p>Laboratoire de routage entre réseaux virtuels, validation de la connectivité, mesure de débit et configuration DHCP sur Ubuntu.</p>
+                            <ul class="tags" aria-label="Technologies"><li>OCI</li><li>Linux</li><li>DHCP</li></ul>
+                            <p class="project-status">Laboratoire scolaire · dépôt privé</p>
+                        </div>
+                    </article>
+                </div>
             </div>
-          </div>
-        </div>
+        </section>
 
-        <div class="project-card">
-          <div class="project-head">
-            <div class="project-name"><span class="lang-dot html"></span>jeux-web</div>
-            <a class="project-repo-link" href="https://github.com/ff-heni22/jeux-web" target="_blank" rel="noopener">github.com/ff-heni22/jeux-web ↗</a>
-          </div>
-          <div class="project-body">
-            <p class="project-desc">Mini-jeux web autonomes : un jeu d'arcade et un jeu de l'espion, en HTML/CSS/JS.</p>
-            <div class="stack-row">
-              <span class="stack-pill">HTML</span><span class="stack-pill">CSS</span><span class="stack-pill">JavaScript</span>
+        <section class="section profile-section" id="profil" aria-labelledby="titre-profil">
+            <div class="container profile-grid">
+                <div class="about">
+                    <h2 id="titre-profil">Un profil polyvalent, en progression.</h2>
+                    <p>Je combine développement web, programmation orientée objet et bases de données. Mes projets scolaires et personnels me permettent de travailler sur la conception, l’implémentation et la validation de solutions.</p>
+                    <p>Je privilégie les outils que je maîtrise pour livrer un travail compréhensible et maintenable, tout en continuant à élargir mes compétences.</p>
+                    <a class="text-link" href="https://github.com/ff-heni22" target="_blank" rel="noopener noreferrer">Voir mon profil GitHub <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="skills" aria-label="Compétences techniques">
+                    <div class="skill-group"><h3>Front-end</h3><p>HTML, CSS, Sass, Bootstrap, JavaScript</p></div>
+                    <div class="skill-group"><h3>Back-end &amp; logiciel</h3><p>C#, .NET, Python, Flask, WPF</p></div>
+                    <div class="skill-group"><h3>Bases de données</h3><p>SQL, MySQL, MariaDB, PostgreSQL, SQLite</p></div>
+                    <div class="skill-group"><h3>Outils et infrastructure</h3><p>Git, GitHub, GitLab, Docker, Linux, Oracle Cloud</p></div>
+                    <div class="skill-group learning"><h3>En apprentissage</h3><p>React, TypeScript, Node.js</p></div>
+                </div>
             </div>
-          </div>
+        </section>
+
+        <section class="contact-section" id="contact" aria-labelledby="titre-contact">
+            <div class="container contact-inner">
+                <div>
+                    <h2 id="titre-contact">Vous avez un projet web ?</h2>
+                    <p>Découvrez mes réalisations et les domaines dans lesquels je peux vous accompagner.</p>
+                </div>
+                <a class="button primary" id="contact-link" href="https://github.com/ff-heni22" target="_blank" rel="noopener noreferrer">Retrouvez-moi sur GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© Farouk Heni <span id="annee"></span></p>
+            <a href="#accueil">Retour en haut ↑</a>
         </div>
-
-      </div>
-
-      <div class="section-marker">
-        <span class="glyph">▸</span>
-        <h2>Contact</h2>
-      </div>
-      <div class="code-line"><span class="ln">•</span><span class="kw">export</span> <span class="fn">contact</span> = { github: <a href="https://github.com/ff-heni22" target="_blank" rel="noopener" class="str">"ff-heni22"</a> }</div>
-
-    </div>
-
-    <footer class="foot">
-      Ce portfolio reflète les projets publics de <a href="https://github.com/ff-heni22" target="_blank" rel="noopener" style="color:var(--accent-func)">github.com/ff-heni22</a>.
     </footer>
-  </main>
-
-</div>
-
-<div class="statusbar">
-  <span>⎇ main</span>
-  <span>✓ à jour avec GitHub</span>
-  <div class="right">
-    <span>UTF-8</span>
-    <span>Markdown</span>
-  </div>
-</div>
-
 </body>
 </html>
