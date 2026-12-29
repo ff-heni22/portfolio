@@ -162,3 +162,6 @@ h1, h2, h3 { letter-spacing: -.035em; line-height: 1.13; }
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+/* Format des captures de PokéCollection (1440 × 1140). */
+#pokecollection .project-gallery figure > a { aspect-ratio: 24 / 19; }

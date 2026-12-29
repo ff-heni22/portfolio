@@ -19,6 +19,8 @@ Ouvrir http://localhost:8000. Sur Windows, utiliser `py -m http.server 8000` si 
 
 Les deux captures de Classiko, projet d'équipe, présentent l'accueil et la gestion d'une équipe avec des données illustratives. Le dépôt source Classiko demeure privé.
 
+Les deux captures de PokéCollection montrent la version scolaire lancée avec Flask et MariaDB, avec des comptes et cartes de démonstration. Le dépôt source reste privé ; ce projet en équipe est non officiel et les illustrations de cartes sont des éléments tiers.
+
 Aucune dépendance externe et aucun système de comptes sur le portfolio.
 
 ## GitHub Pages
