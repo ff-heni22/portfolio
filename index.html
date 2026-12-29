@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Farouk Heni, étudiant en informatique et développeur web à Québec. Découvrez mes services et mes projets en développement web, logiciel et bases de données.">
-    <meta name="theme-color" content="#102c2a">
+    <meta name="theme-color" content="#090e17">
     <title>Farouk Heni — Développeur web et logiciel</title>
-    <link rel="stylesheet" href="styles.css?v=pokecollection-1">
+    <link rel="stylesheet" href="styles.css?v=dark-tech-1">
     <script src="script.js" defer></script>
 </head>
 <body>
@@ -14,77 +14,44 @@
     <header class="site-header">
         <div class="container header-inner">
             <a class="brand" href="#accueil" aria-label="Farouk Heni, accueil">
-                <span class="brand-mark" aria-hidden="true">FH</span>
+                <img class="brand-avatar" src="assets/farouk-avatar.jpg" width="56" height="56" alt="" decoding="async">
                 <span>Farouk Heni<span class="brand-sub">Développeur</span></span>
             </a>
             <nav class="site-nav" aria-label="Navigation principale">
-                <a href="#services">Services</a>
                 <a href="#projets">Projets</a>
+                <a href="#services">Services</a>
                 <a href="#profil">Profil</a>
                 <a href="#contact">Contact</a>
             </nav>
-            <a class="header-link" href="https://github.com/ff-heni22" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="header-link" href="https://github.com/ff-heni22" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
     </header>
 
     <main id="contenu">
         <section class="hero" id="accueil" aria-labelledby="titre-accueil">
             <div class="container hero-grid">
-                <div>
-                    <p class="eyebrow">Développement web · Québec</p>
+                <div class="hero-copy">
+                    <p class="eyebrow">Développeur web &amp; logiciel <span>·</span> Québec</p>
                     <h1 id="titre-accueil">Des sites web.<br>Des applications.<br><span>Des solutions utiles.</span></h1>
+                    <p class="hero-intro">Salut, moi c’est Farouk. Étudiant en techniques de l’informatique au Cégep Garneau, je développe des interfaces web et des applications de gestion avec une attention particulière à la clarté du code et à l’expérience utilisateur.</p>
                     <div class="hero-actions">
                         <a class="button primary" href="#projets">Découvrir mes projets <span aria-hidden="true">↓</span></a>
-                        <a class="button secondary" href="#services">Voir mes services</a>
+                        <a class="button secondary" href="#contact">Me contacter</a>
                     </div>
                 </div>
-                <div class="hero-intro">
-                    <p>Salut, moi c’est Farouk. Étudiant en techniques de l’informatique au Cégep Garneau, je développe des interfaces web et des applications de gestion avec une attention particulière à la clarté du code et à l’expérience utilisateur.</p>
-                    <p class="hero-note">Disponible pour des mandats freelance adaptés à mes compétences actuelles.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="services" aria-labelledby="titre-services">
-            <div class="container">
-                <div class="section-heading">
-                    <div>
-                        <h2 id="titre-services">Ce que je peux réaliser</h2>
-                        <p>Des services concrets pour les petites entreprises, les indépendants et leurs projets web.</p>
+                <aside class="hero-panel" aria-label="Aperçu de mes compétences et de ma disponibilité">
+                    <div class="panel-header">
+                        <span class="panel-label">Mon environnement</span>
+                        <span class="panel-indicator" aria-hidden="true"><i></i><i></i><i></i></span>
                     </div>
-                </div>
-                <div class="services-grid">
-                    <article class="service-card">
-                        <span class="service-icon icon-browser" aria-hidden="true"></span>
-                        <h3>Sites vitrines</h3>
-                        <p>Des pages web adaptées à votre activité et aux écrans de vos visiteurs.</p>
-                        <ul>
-                            <li>Sites et pages responsive</li>
-                            <li>Intégration HTML, CSS et Sass</li>
-                            <li>Navigation et accessibilité de base</li>
-                        </ul>
-                    </article>
-                    <article class="service-card">
-                        <span class="service-icon icon-interaction" aria-hidden="true"></span>
-                        <h3>Interfaces interactives</h3>
-                        <p>Des fonctionnalités côté client pour rendre un site plus pratique à utiliser.</p>
-                        <ul>
-                            <li>Formulaires et validations</li>
-                            <li>Interactions JavaScript</li>
-                            <li>Corrections et maintenance front-end</li>
-                        </ul>
-                    </article>
-                    <article class="service-card">
-                        <span class="service-icon icon-data" aria-hidden="true"></span>
-                        <h3>Applications et API</h3>
-                        <p>Des prototypes et outils de gestion avec une logique métier et des données structurées.</p>
-                        <ul>
-                            <li>Back-end C# ou Python</li>
-                            <li>API REST et bases de données SQL</li>
-                            <li>Documentation et tests de base</li>
-                        </ul>
-                    </article>
-                </div>
+                    <div class="panel-body">
+                        <div class="panel-row"><span class="panel-key">Front-end</span><div><strong>HTML · CSS · Sass</strong><span>JavaScript · Bootstrap</span></div></div>
+                        <div class="panel-row"><span class="panel-key">Back-end</span><div><strong>C# · Python</strong><span>.NET · Flask</span></div></div>
+                        <div class="panel-row"><span class="panel-key">Données</span><div><strong>SQL · MariaDB</strong><span>PostgreSQL · SQLite</span></div></div>
+                        <div class="panel-row"><span class="panel-key">Outils</span><div><strong>Git · Docker</strong><span>Linux · Oracle Cloud</span></div></div>
+                    </div>
+                    <p class="panel-footer"><span class="availability-dot" aria-hidden="true"></span>Disponible pour des mandats freelance adaptés à mes compétences.</p>
+                </aside>
             </div>
         </section>
 
@@ -112,7 +79,7 @@
                             <ul class="tags" aria-label="Technologies">
                                 <li>C#</li><li>ASP.NET Core</li><li>MariaDB</li><li>JavaScript</li>
                             </ul>
-                            <a class="project-link" href="https://github.com/ff-heni22/pos-restaurant" target="_blank" rel="noopener noreferrer">Consulter le code <span aria-hidden="true">↗</span></a>
+                            <a class="project-link" href="https://github.com/ff-heni22/pos-restaurant" target="_blank" rel="noopener noreferrer">Consulter le code</a>
                         </div>
                         <div class="project-gallery" aria-label="Captures d'écran de POS Restaurant">
                             <figure>
@@ -230,13 +197,56 @@
             </div>
         </section>
 
+        <section class="section" id="services" aria-labelledby="titre-services">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <h2 id="titre-services">Ce que je peux réaliser</h2>
+                        <p>Des services concrets pour les petites entreprises, les indépendants et leurs projets web.</p>
+                    </div>
+                </div>
+                <div class="services-grid">
+                    <article class="service-card">
+                        <span class="service-icon icon-browser" aria-hidden="true"></span>
+                        <h3>Sites vitrines</h3>
+                        <p>Des pages web adaptées à votre activité et aux écrans de vos visiteurs.</p>
+                        <ul>
+                            <li>Sites et pages responsive</li>
+                            <li>Intégration HTML, CSS et Sass</li>
+                            <li>Navigation et accessibilité de base</li>
+                        </ul>
+                    </article>
+                    <article class="service-card">
+                        <span class="service-icon icon-interaction" aria-hidden="true"></span>
+                        <h3>Interfaces interactives</h3>
+                        <p>Des fonctionnalités côté client pour rendre un site plus pratique à utiliser.</p>
+                        <ul>
+                            <li>Formulaires et validations</li>
+                            <li>Interactions JavaScript</li>
+                            <li>Corrections et maintenance front-end</li>
+                        </ul>
+                    </article>
+                    <article class="service-card">
+                        <span class="service-icon icon-data" aria-hidden="true"></span>
+                        <h3>Applications et API</h3>
+                        <p>Des prototypes et outils de gestion avec une logique métier et des données structurées.</p>
+                        <ul>
+                            <li>Back-end C# ou Python</li>
+                            <li>API REST et bases de données SQL</li>
+                            <li>Documentation et tests de base</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <section class="section profile-section" id="profil" aria-labelledby="titre-profil">
             <div class="container profile-grid">
                 <div class="about">
                     <h2 id="titre-profil">Un profil polyvalent, en progression.</h2>
                     <p>Je combine développement web, programmation orientée objet et bases de données. Mes projets scolaires et personnels me permettent de travailler sur la conception, l’implémentation et la validation de solutions.</p>
                     <p>Je privilégie les outils que je maîtrise pour livrer un travail compréhensible et maintenable, tout en continuant à élargir mes compétences.</p>
-                    <a class="text-link" href="https://github.com/ff-heni22" target="_blank" rel="noopener noreferrer">Voir mon profil GitHub <span aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="https://github.com/ff-heni22" target="_blank" rel="noopener noreferrer">Voir mon profil GitHub</a>
                 </div>
                 <div class="skills" aria-label="Compétences techniques">
                     <div class="skill-group"><h3>Front-end</h3><p>HTML, CSS, Sass, Bootstrap, JavaScript</p></div>

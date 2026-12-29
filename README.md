@@ -1,6 +1,6 @@
 # Portfolio — Farouk Heni
 
-Portfolio professionnel statique en HTML, CSS et JavaScript. Il présente les services web, les compétences et les projets sélectionnés.
+Portfolio professionnel statique en HTML, CSS et JavaScript. Il présente les services web, les compétences et les projets sélectionnés avec une identité sombre inspirée des environnements de développement.
 
 ## Lancer localement
 
@@ -21,7 +21,7 @@ Les deux captures de Classiko, projet d'équipe, présentent l'accueil et la ges
 
 Les deux captures de PokéCollection montrent la version scolaire lancée avec Flask et MariaDB, avec des comptes et cartes de démonstration. Le dépôt source reste privé ; ce projet en équipe est non officiel et les illustrations de cartes sont des éléments tiers.
 
-Aucune dépendance externe et aucun système de comptes sur le portfolio.
+La photo de profil est une copie locale de l’avatar GitHub public fourni par Farouk. Aucune dépendance externe et aucun système de comptes sur le portfolio.
 
 ## GitHub Pages
 
