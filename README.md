@@ -17,7 +17,9 @@ Ouvrir http://localhost:8000. Sur Windows, utiliser `py -m http.server 8000` si 
 - `script.js` : filtres accessibles des projets et année du pied de page.
 - `assets/` : captures authentiques des projets. Les deux captures POS Restaurant illustrent une commande de test ; les crédits des photos du menu sont [documentés dans le dépôt POS Restaurant](https://github.com/ff-heni22/pos-restaurant/blob/main/frontend/images/credits.html).
 
-Aucune dépendance externe, aucun système de comptes et aucun stockage de données personnelles.
+Les deux captures de Classiko, projet d'équipe, présentent l'accueil et la gestion d'une équipe avec des données illustratives. Le dépôt source Classiko demeure privé.
+
+Aucune dépendance externe et aucun système de comptes sur le portfolio.
 
 ## GitHub Pages
 
