@@ -6,7 +6,7 @@
     <meta name="description" content="Farouk Heni, étudiant en informatique et développeur web à Québec. Découvrez mes services et mes projets en développement web, logiciel et bases de données.">
     <meta name="theme-color" content="#102c2a">
     <title>Farouk Heni — Développeur web et logiciel</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=pos-captures-1">
     <script src="script.js" defer></script>
 </head>
 <body>
@@ -105,30 +105,29 @@
                 <p id="filter-status" class="sr-only" role="status" aria-live="polite"></p>
                 <div class="projects-grid" id="liste-projets">
                     <article class="project-card featured" data-category="web">
-                        <div class="feature-diagram" aria-label="Architecture du projet POS Restaurant : interface web, API ASP.NET Core et base MariaDB">
-                            <p class="diagram-title">Architecture de la caisse</p>
-                            <div class="diagram-nodes">
-                                <div class="diagram-node">
-                                    <span class="node-type">Interface</span><strong>Menu &amp; panier</strong>
-                                </div>
-                                <span class="connector" aria-hidden="true">↓</span>
-                                <div class="diagram-node">
-                                    <span class="node-type">API REST</span><strong>Commandes</strong>
-                                </div>
-                                <span class="connector" aria-hidden="true">↓</span>
-                                <div class="diagram-node">
-                                    <span class="node-type">Base de données</span><strong>MariaDB</strong>
-                                </div>
-                            </div>
-                        </div>
                         <div class="project-body">
                             <p class="project-kind">Web · Gestion</p>
                             <h3>POS Restaurant</h3>
-                            <p>Prototype de caisse permettant de gérer les produits, le panier et les commandes. Les calculs du panier sont couverts par des tests JavaScript.</p>
+                            <p>Prototype de caisse avec catalogue illustré, gestion du panier, calcul des taxes, enregistrement d'une commande et génération d'un reçu. La logique du panier et les photos du menu sont couvertes par 11 tests JavaScript.</p>
                             <ul class="tags" aria-label="Technologies">
                                 <li>C#</li><li>ASP.NET Core</li><li>MariaDB</li><li>JavaScript</li>
                             </ul>
                             <a class="project-link" href="https://github.com/ff-heni22/pos-restaurant" target="_blank" rel="noopener noreferrer">Consulter le code <span aria-hidden="true">↗</span></a>
+                        </div>
+                        <div class="project-gallery" aria-label="Captures d'écran de POS Restaurant">
+                            <figure>
+                                <a href="assets/pos-restaurant-menu.webp" target="_blank" rel="noopener noreferrer" aria-label="Agrandir la capture du menu et du panier">
+                                    <img src="assets/pos-restaurant-menu.webp" width="1909" height="847" loading="lazy" decoding="async" alt="Menu illustré et panier avec quatre produits, les taxes et un total de 27,32 dollars.">
+                                </a>
+                                <figcaption>Menu et panier de commande</figcaption>
+                            </figure>
+                            <figure>
+                                <a href="assets/pos-restaurant-recu.webp" target="_blank" rel="noopener noreferrer" aria-label="Agrandir la capture du reçu de démonstration">
+                                    <img src="assets/pos-restaurant-recu.webp" width="1898" height="905" loading="lazy" decoding="async" alt="Reçu d'une commande de test avec les produits, le sous-total, la TPS, la TVQ et le total de 27,32 dollars.">
+                                </a>
+                                <figcaption>Reçu généré après confirmation</figcaption>
+                            </figure>
+                            <p class="screenshot-credit">Captures d'une commande de démonstration. <a href="https://github.com/ff-heni22/pos-restaurant/blob/main/frontend/images/credits.html" target="_blank" rel="noopener noreferrer">Crédits des photos du menu</a>.</p>
                         </div>
                     </article>
                     <article class="project-card" data-category="logiciel">
